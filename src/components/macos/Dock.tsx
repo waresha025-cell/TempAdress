@@ -2,9 +2,8 @@
 
 import { tools } from "@/lib/tools";
 import { cn } from "@/lib/utils";
-import { Folder, Github, Settings, Trash2 } from "lucide-react";
+import { Code2, Folder, Github, Tags, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
 
 type DockItemProps = {
   href: string;
@@ -67,10 +66,16 @@ export function Dock() {
         <DockItem href="/tools" label="All Tools">
           <Folder className="h-5 w-5 text-white/90" strokeWidth={2} />
         </DockItem>
-        <DockItem href="#" label="Settings">
-          <Settings className="h-5 w-5 text-white/90" strokeWidth={2} />
+        <DockItem href="/api" label="API Docs">
+          <Code2 className="h-5 w-5 text-white/90" strokeWidth={2} />
         </DockItem>
-        <DockItem href="https://github.com" label="GitHub">
+        <DockItem href="/pricing" label="Pricing">
+          <Tags className="h-5 w-5 text-white/90" strokeWidth={2} />
+        </DockItem>
+        <DockItem
+          href="https://github.com/waresha025-cell/TempAdress"
+          label="GitHub"
+        >
           <Github className="h-5 w-5 text-white/90" strokeWidth={2} />
         </DockItem>
         <DockItem href="#" label="Trash">
