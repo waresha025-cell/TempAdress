@@ -11,11 +11,18 @@ export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
 }
 
-export default function ToolPage({ params }: { params: { slug: string } }) {
+export default function ToolPage({
+  params,
+  searchParams,
+}: {
+  params: { slug: string };
+  searchParams?: { country?: string };
+}) {
   const tool = getToolBySlug(params.slug);
   if (!tool) notFound();
 
   const Icon = tool.icon;
+  const initialCountry = (searchParams?.country || "US").toUpperCase();
 
   return (
     <main className="relative min-h-screen pt-7">
@@ -83,7 +90,11 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
 
           {/* Tool body */}
           <div className="p-7">
-            <ToolPanel slug={tool.slug} gradient={tool.gradient} />
+            <ToolPanel
+              slug={tool.slug}
+              gradient={tool.gradient}
+              initialCountry={initialCountry}
+            />
           </div>
         </Window>
       </div>

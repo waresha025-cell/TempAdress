@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { ToastProvider } from "@/components/ui/Toast";
+import { CommandPalette } from "@/components/ui/CommandPalette";
 
 export const metadata: Metadata = {
   title: "Maskly — Disposable identity, beautifully done",
@@ -31,10 +34,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        <div className="macos-wallpaper" />
-        {children}
+        <ThemeProvider>
+          <ToastProvider>
+            <div className="macos-wallpaper" />
+            {children}
+            <CommandPalette />
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
